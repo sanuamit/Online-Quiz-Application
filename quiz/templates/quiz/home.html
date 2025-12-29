@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Quiz App</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; }
+        .question-box { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .question-text { font-weight: bold; font-size: 1.1em; margin-bottom: 10px; }
+        label { display: block; margin: 5px 0; cursor: pointer; }
+        button { display: block; width: 100%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #218838; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>General Knowledge Quiz</h1>
+    <form method="post" id="quizForm">
+        {% csrf_token %}
+        
+        {% for q in questions %}
+        <div class="question-box">
+            <div class="question-text">{{ forloop.counter }}. {{ q.text }}</div>
+            {% for choice in q.choices.all %}
+                <label>
+                    <input type="radio" name="{{ q.id }}" value="{{ choice.id }}">
+                    {{ choice.text }}
+                </label>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <button type="submit">Submit Quiz</button>
+    </form>
+</div>
+
+<script>
+    // JavaScript to ensure at least one option is picked (Optional Validation)
+    document.getElementById('quizForm').onsubmit = function() {
+        // You can add logic here to warn users if they missed a question
+        // For now, we allow submission even with empty answers
+        return true;
+    };
+</script>
+
+</body>
+</html>

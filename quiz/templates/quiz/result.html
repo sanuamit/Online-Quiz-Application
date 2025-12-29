@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; text-align: center; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .score { font-size: 2em; color: #28a745; font-weight: bold; }
+        .result-item { text-align: left; margin: 15px 0; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        .correct { color: green; }
+        .wrong { color: red; }
+        a { text-decoration: none; display: inline-block; margin-top: 20px; padding: 10px 20px; background: #007bff; color: white; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Your Result</h1>
+    <p>You scored:</p>
+    <div class="score">{{ score }} / {{ total }}</div>
+
+    {% for res in results %}
+    <div class="result-item" style="background-color: {% if res.is_correct %}#d4edda{% else %}#f8d7da{% endif %};">
+        <p><strong>Q: {{ res.question }}</strong></p>
+        <p>Your Answer: <span class="{% if res.is_correct %}correct{% else %}wrong{% endif %}">{{ res.selected }}</span></p>
+        {% if not res.is_correct %}
+            <p>Correct Answer: <strong>{{ res.correct }}</strong></p>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <a href="{% url 'quiz' %}">Take Quiz Again</a>
+</div>
+
+</body>
+</html>
